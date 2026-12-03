@@ -5,8 +5,9 @@
 
 LINES.json is a list of {"id", "say", "voice"?, "style"?}. The default voice is
 en-US-natalie, style Narration. Existing takes are kept unless named, because
-Murf gives a different take on every call. Silence is trimmed at both ends and
-takes are resampled to 48 kHz mono. The key is read from the environment and
+Murf gives a different take on every call. The model is GEN3, because Murf
+refused the older model for the account on 3 Dec 2026. Silence is trimmed at
+both ends and takes are resampled to 48 kHz mono. The key is read from the environment and
 never printed.
 """
 import json
@@ -21,7 +22,7 @@ DEFAULT_VOICE, DEFAULT_STYLE = "en-US-natalie", "Narration"
 
 
 def murf(text: str, voice: str, style: str) -> bytes:
-    body = {"voiceId": voice, "style": style, "text": text, "format": "WAV", "sampleRate": 24000, "channelType": "MONO", "modelVersion": "GEN2"}
+    body = {"voiceId": voice, "style": style, "text": text, "format": "WAV", "sampleRate": 24000, "channelType": "MONO", "modelVersion": "GEN3"}
     req = urllib.request.Request(
         "https://api.murf.ai/v1/speech/generate",
         data=json.dumps(body).encode(),
