@@ -4,13 +4,13 @@ The parent's TV becomes the care hub. An older parent who lives alone talks with
 
 Built for the Build, Ship, Shape: Amazon Developer Hackathon, Fire TV track. MIT licence. Chingu Care AI is an Ebenworks product.
 
-**Demo film (2:45):** https://youtu.be/vptvcwrCX3A · **Open-source kit:** [tv-care-kit](https://gitlab.com/ebenworks-systems/tv-care-kit) · **Friction log:** [docs/FRICTION-LOG.md](docs/FRICTION-LOG.md)
+**Demo film (2:45):** https://youtu.be/vptvcwrCX3A · **Open-source kit:** [tv-care-kit](https://github.com/ebenworks-systems/tv-care-kit) · **Friction log:** [docs/FRICTION-LOG.md](docs/FRICTION-LOG.md)
 
 | For judges | Where to see it |
 | --- | --- |
 | Voice, D-pad and visuals in one flow | Film 0:00 to 1:07 (the remote moves focus from 0:02, each key captioned); `src/screens/CheckIn.tsx` |
 | Adapts to the household | "Your usual time" from a routine learned from 14 days of TV-on times, a median, not a model (film 0:12); answers the AI writes for each moment (0:42); the family sees today against the usual morning (1:07); the next check-in follows up on the knee (1:39). Code: `hub/household.py`, `hub/companion.py` |
-| Reminders that pause and resume | Film 1:15 to 1:32; [tv-care-kit](https://gitlab.com/ebenworks-systems/tv-care-kit) `src/interrupt.ts` |
+| Reminders that pause and resume | Film 1:15 to 1:32; [tv-care-kit](https://github.com/ebenworks-systems/tv-care-kit) `src/interrupt.ts` |
 | Safety | Every sentence checked by a phrase table and a second model (film 1:48, `hub/companion.py`) |
 | TV design for older viewers | 18 dp type floor, three text sizes (at the two larger ones the screen scrolls with the remote and says there is more below), visible focus, focus that returns after a reminder, Back towards home, English and Korean switched live (film 2:14) |
 | Tests and one-command run | `npm test` (12 hub tests; the kit's 21 tests run in its own repository and its CI), `./run-demo.sh` |
@@ -66,7 +66,7 @@ The hub serves a phone page for the adult child: the note after each check-in (a
 - **Fire TV app** (`App.tsx`, `src/`): React Native for TV through [react-native-tvos](https://github.com/react-native-tvos/react-native-tvos) 0.88 on Expo SDK 58, prebuilt for Android TV and Fire OS with `@react-native-tvos/config-tv` (leanback launcher, 320×180 banner, no touchscreen, app backup off). Focus is handled with `hasTVPreferredFocus`, `TVFocusGuideView` (rows that remember focus, dialogs that trap it) and focus that returns to the control the parent was using after a reminder or dialog. The Back button always goes one step towards home. Chingu Care AI's voice is played with `expo-audio`; the parent's answers are recorded with `expo-audio` and transcribed on the hub, and when the TV has no microphone the app may use, Speak gives way to the suggested answers. New lines and reminders are announced to the TV's screen reader (`accessibilityLiveRegion`, `announceForAccessibility`); we have not yet tried this with VoiceView on Fire TV hardware. Postcards play with `expo-video`.
 - **Care hub** (`hub/`): one FastAPI file. It runs the conversation (`companion.py`), the emergency check, the family note, the medicine clock (reminders, the snooze, a missed-dose note after 30 minutes), the routine learner (`household.py`), the household's memory (`hub/.data/`, the routine and the last notes, kept between restarts) and an event stream the TV and the family page long-poll. Speech out uses [Piper](https://github.com/rhasspy/piper) with the public-domain LJSpeech voice; speech in uses [faster-whisper](https://github.com/SYSTRAN/faster-whisper). Both run on the hub's own computer.
 - **Routine learner and memory**: the TV tells the hub when it comes to the front each day, and each day's TV-on and check-in times are written to the household's log. From the last 14 days before today, weekdays and weekends apart, the hub takes the median TV-on time and the usual gap to the check-in. It shows the family today's time against that, marks the check-in card "Your usual time" when the parent is near it, and sends the family a gentle note once a day if the TV stays off 90 minutes past the latest morning it has seen. The demo starts from 14 invented days; real days replace them as they come. The companion also reads the last three family notes, so the next check-in follows up ("How is your knee now?").
-- **tv-care-kit**: the reusable part, a separate MIT project at [gitlab.com/ebenworks-systems/tv-care-kit](https://gitlab.com/ebenworks-systems/tv-care-kit), installed from its v0.1.2 release. Focus you can see from the sofa, a 10-foot type scale with an 18 dp floor, and the interrupt-and-resume state machine behind the medicine reminder.
+- **tv-care-kit**: the reusable part, a separate MIT project at [github.com/ebenworks-systems/tv-care-kit](https://github.com/ebenworks-systems/tv-care-kit), installed from its v0.1.2 release. Focus you can see from the sofa, a 10-foot type scale with an 18 dp floor, and the interrupt-and-resume state machine behind the medicine reminder.
 
 ## Tests
 
@@ -89,7 +89,7 @@ Park Young-hee, Ji-woo, Daniel and Mina are invented, and so are their messages,
 
 ## Code hosting
 
-The code is public and MIT-licensed on GitHub at https://github.com/ebenworks-systems/chingu-care-ai-fire-tv, with the same history on GitLab at https://gitlab.com/ebenworks-systems/chingu-care-ai-fire-tv.
+The code is public and MIT-licensed on GitHub at https://github.com/ebenworks-systems/chingu-care-ai-fire-tv.
 
 ## Licence
 

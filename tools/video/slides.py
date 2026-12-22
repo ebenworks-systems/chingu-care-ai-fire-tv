@@ -100,7 +100,7 @@ def kit():
         yy += 48
     pd.text((36, yy + 12), "   ".join(summary), font=BOLD(28), fill=NAVY)
     card(im, panel, (1010, 300))
-    d.text((110, 880), "gitlab.com/ebenworks-systems/tv-care-kit", font=SEMI(36), fill=NAVY)
+    d.text((110, 880), "github.com/ebenworks-systems/tv-care-kit", font=SEMI(36), fill=NAVY)
     return im
 
 
@@ -133,7 +133,7 @@ def end_card():
     t2 = "Apart, but always near."
     tw = d.textlength(t2, font=SERIF(56))
     d.text(((W - tw) / 2, 620), t2, font=SERIF(56), fill=PERSIMMON)
-    for i, t3 in enumerate(["gitlab.com/ebenworks-systems/chingu-care-ai-fire-tv", "gitlab.com/ebenworks-systems/tv-care-kit"]):
+    for i, t3 in enumerate(["github.com/ebenworks-systems/chingu-care-ai-fire-tv", "github.com/ebenworks-systems/tv-care-kit"]):
         tw = d.textlength(t3, font=SEMI(34))
         d.text(((W - tw) / 2, 760 + i * 52), t3, font=SEMI(34), fill=INK)
     t4 = "An Ebenworks product. Demo household: invented people and data. Not a medical device."

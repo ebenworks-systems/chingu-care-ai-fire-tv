@@ -17,7 +17,7 @@ A Fire TV (Fire OS and Android TV) app for Chingu Care AI, built for the Build, 
 
 ## Rules for this code
 
-- The kit comes from https://gitlab.com/ebenworks-systems/tv-care-kit as a release tarball (`package.json`). Change it there, tag a release, then bump the version here; never copy its files in.
+- The kit comes from https://github.com/ebenworks-systems/tv-care-kit as a release tarball (`package.json`). Change it there, tag a release, then bump the version here; never copy its files in.
 - The model only talks. The emergency check runs a phrase table beside a second model call, and the family note is a paraphrase, never a transcript. Keep the AI notice ("Hello, this is your AI companion.") at the start of every check-in.
 - Never claim Chingu Care AI is a medical device or replaces 911; the emergency screens say so.
 - The demo household, its people, messages, medicines and routine are invented. Never put a real user, family or figure into the demo, the tests or the film.
