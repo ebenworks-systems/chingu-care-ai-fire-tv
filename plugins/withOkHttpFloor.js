@@ -1,5 +1,5 @@
 /**
- * Config plugin: no OkHttp below 4.12.1 in the TV app (EBE-7061).
+ * Config plugin: no OkHttp below 4.12.1 in the TV app.
  *
  * Eight eMudhra intermediate certificates were found compromised in October 2026 (Mozilla and
  * Google, 22 Oct). Fire OS has no Google Play services, so Google's own block never reaches a
@@ -26,12 +26,12 @@ const OKHTTP_FLOOR = "4.12.1";
 // which the 4.12.1 BOM does not name, so each gets the same reject.
 const OKHTTP_5_REJECT = "[5,5.5.1)";
 const OKHTTP_5_MODULES = ["okhttp", "okhttp-android", "okhttp-jvm"];
-const MARKER = "// withOkHttpFloor (EBE-7061)";
+const MARKER = "// withOkHttpFloor";
 const END = "// end withOkHttpFloor";
 const REJECTS = OKHTTP_5_MODULES.map(
   (m) => `        implementation("com.squareup.okhttp3:${m}") {
             version { reject("${OKHTTP_5_REJECT}") }
-            because("OkHttp 5 before 5.5.1 still trusts the compromised eMudhra certificates (EBE-7061)")
+            because("OkHttp 5 before 5.5.1 still trusts the compromised eMudhra certificates")
         }`
 ).join("\n");
 const BLOCK = `

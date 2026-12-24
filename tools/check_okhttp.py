@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Fail an Android bundle or APK that carries an OkHttp below 4.12.1 or 5.5.1 (EBE-7061).
+"""Fail an Android bundle or APK that carries an OkHttp below 4.12.1 or 5.5.1.
 
 OkHttp writes its own version into its user agent ("okhttp/4.12.1"), a string constant in the DEX.
 This reads every DEX file in an .aab (base/dex/classes*.dex) or .apk (classes*.dex) and prints the
