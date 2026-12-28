@@ -61,13 +61,13 @@
  },
  {
   "id": "n12",
-  "say": "Every sentence she says is checked for an emergency, by a phrase list and a second model.",
-  "caption": "Every sentence she says is checked for an emergency, by a phrase list and a second model."
+  "say": "Parents can use an emergency button.",
+  "caption": "Parents can use an emergency button."
  },
  {
   "id": "n13",
-  "say": "Chin-goo Care A.I. tells her to call nine one one, and alerts her family at once. It is not a medical device, and says so.",
-  "caption": "Chingu Care AI tells her to call 911 and alerts her family at once. It is not a medical device, and says so."
+  "say": "Chin-goo Care A.I. is not a medical device and does not replace one one nine, or nine one one in the United States and Canada.",
+  "caption": "Chingu Care AI is not a medical device and does not replace 119 (911 in the United States and Canada)."
  },
  {
   "id": "n15",

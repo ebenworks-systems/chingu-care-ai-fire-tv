@@ -42,14 +42,12 @@
   <text x="670" y="205" font-size="26" font-weight="700" fill="#1C3D52">Care hub · Python, FastAPI</text>
   <g font-size="21" fill="#24333D">
     <text x="670" y="276">Companion turns + reply suggestions</text>
-    <text x="670" y="320">Emergency check on every sentence:</text>
-    <text x="692" y="350">phrase table + model check → 911</text>
-    <text x="670" y="394">Family note after each check-in</text>
-    <text x="670" y="438">Routine learner: when the TV comes on</text>
-    <text x="670" y="482">Medicine clock and doses</text>
-    <text x="670" y="526">Event stream (long poll) for TV + family</text>
-    <text x="670" y="570">Speech out: Piper (local)</text>
-    <text x="670" y="614">Speech in: faster-whisper (local)</text>
+    <text x="670" y="332">Family note after each check-in</text>
+    <text x="670" y="388">Routine learner: when the TV comes on</text>
+    <text x="670" y="444">Medicine clock and doses</text>
+    <text x="670" y="500">Event stream (long poll) for TV + family</text>
+    <text x="670" y="556">Speech out: Piper (local)</text>
+    <text x="670" y="612">Speech in: faster-whisper (local)</text>
   </g>
   <text x="670" y="680" font-size="18" fill="#5E6B72">No model? A scripted companion answers.</text>
 
@@ -73,7 +71,7 @@
   <g font-size="20" fill="#24333D">
     <text x="1210" y="550">Web page from the hub</text>
     <text x="1210" y="590">● Note after each check-in</text>
-    <text x="1210" y="628">● I'm OK, Help, emergency</text>
+    <text x="1210" y="628">● I'm OK and Help alerts</text>
     <text x="1210" y="666">● Doses taken, TV-on time</text>
     <text x="1210" y="704">● Send a postcard to the TV</text>
   </g>

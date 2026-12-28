@@ -11,7 +11,7 @@ Built for the Build, Ship, Shape: Amazon Developer Hackathon, Fire TV track. MIT
 | Voice, D-pad and visuals in one flow | Film 0:00 to 1:07 (the remote moves focus from 0:02, each key captioned); `src/screens/CheckIn.tsx` |
 | Adapts to the household | "Your usual time" from a routine learned from 14 days of TV-on times, a median, not a model (film 0:12); answers the AI writes for each moment (0:42); the family sees today against the usual morning (1:07); the next check-in follows up on the knee (1:39). Code: `hub/household.py`, `hub/companion.py` |
 | Reminders that pause and resume | Film 1:15 to 1:32; [tv-care-kit](https://github.com/ebenworks-systems/tv-care-kit) `src/interrupt.ts` |
-| Safety | Every sentence checked by a phrase table and a second model (film 1:48, `hub/companion.py`) |
+| Safety | Parents can use an emergency button. Chingu Care AI is not a medical device and does not replace 119 (911 in the United States and Canada). |
 | TV design for older viewers | 18 dp type floor, three text sizes (at the two larger ones the screen scrolls with the remote and says there is more below), visible focus, focus that returns after a reminder, Back towards home, English and Korean switched live (film 2:14) |
 | Tests and one-command run | `npm test` (12 hub tests; the kit's 21 tests run in its own repository and its CI), `./run-demo.sh` |
 
@@ -30,7 +30,7 @@ You need Node.js 20+, Python 3.11+, JDK 17 or newer, the Android SDK with `ANDRO
 That one command starts the care hub, builds the release app, installs it on the first device `adb` sees and opens it. The family's phone page is then at http://localhost:8797/family.
 
 - Without a model the hub's scripted companion answers, so the app works with no keys.
-- With a model: `LLM_BASE_URL=https://your-endpoint LLM_API_KEY=... LLM_MODEL=... ./run-demo.sh` (any OpenAI-compatible `/v1/chat/completions`; `LLM_CHECK_MODEL` sets a smaller model for the emergency check).
+- With a model: `LLM_BASE_URL=https://your-endpoint LLM_API_KEY=... LLM_MODEL=... ./run-demo.sh` (any OpenAI-compatible `/v1/chat/completions`; `LLM_CHECK_MODEL` sets a smaller second model).
 - On a Fire TV: `adb connect <tv-ip>:5555`, then `HUB_URL=http://<this-computer-ip>:8797 ./run-demo.sh`. The hub then listens on the home network; it has no sign-in in this demo, so run it only on a network you trust. (The product's phone apps sign in through Ebenworks' Accounts Hub.)
 - `DEMO_START=08:52` starts the household's clock at 8:52 am, so the 9:00 medicine reminder fires a few minutes in. `curl -X POST localhost:8797/api/demo/remind/bp` fires it at once.
 
@@ -51,11 +51,11 @@ To create the emulator we used: Android Studio's SDK Manager, system image "Andr
 | --- | --- | --- |
 | ![The parent's spoken answer, transcribed, and the companion's reply](docs/screens/check-in-voice.png) | ![Medicine reminder over a paused video postcard](docs/screens/reminder.png) | ![Home screen in Korean](docs/screens/korean.png) |
 
-Every sentence the parent says is checked for an emergency: a phrase table runs first and a second model checks the sentence beside it. If either finds one, the companion says "Please call 911 right now. I can't make the call for you." and the alert appears on the family's phone page. Chingu Care AI is not a medical device and does not replace 911.
+Parents can use an emergency button. Chingu Care AI is not a medical device and does not replace 119 (911 in the United States and Canada).
 
 ## What the family sees
 
-The hub serves a phone page for the adult child: the note after each check-in (a paraphrase, never the conversation; only an emergency alert quotes the sentence that raised it), I'm OK, Help and emergency alerts, doses taken, when the TV came on compared with the household's usual morning, and a box to send a postcard to the TV.
+The hub serves a phone page for the adult child: the note after each check-in (a paraphrase, never the conversation), I'm OK and Help alerts, doses taken, when the TV came on compared with the household's usual morning, and a box to send a postcard to the TV.
 
 ![Family phone page at 390 px](docs/screens/family-phone.png)
 
@@ -64,7 +64,7 @@ The hub serves a phone page for the adult child: the note after each check-in (a
 ![Architecture: Fire TV app, care hub, language model, family phone](docs/architecture.png)
 
 - **Fire TV app** (`App.tsx`, `src/`): React Native for TV through [react-native-tvos](https://github.com/react-native-tvos/react-native-tvos) 0.88 on Expo SDK 58, prebuilt for Android TV and Fire OS with `@react-native-tvos/config-tv` (leanback launcher, 320×180 banner, no touchscreen, app backup off). Focus is handled with `hasTVPreferredFocus`, `TVFocusGuideView` (rows that remember focus, dialogs that trap it) and focus that returns to the control the parent was using after a reminder or dialog. The Back button always goes one step towards home. Chingu Care AI's voice is played with `expo-audio`; the parent's answers are recorded with `expo-audio` and transcribed on the hub, and when the TV has no microphone the app may use, Speak gives way to the suggested answers. New lines and reminders are announced to the TV's screen reader (`accessibilityLiveRegion`, `announceForAccessibility`); we have not yet tried this with VoiceView on Fire TV hardware. Postcards play with `expo-video`.
-- **Care hub** (`hub/`): one FastAPI file. It runs the conversation (`companion.py`), the emergency check, the family note, the medicine clock (reminders, the snooze, a missed-dose note after 30 minutes), the routine learner (`household.py`), the household's memory (`hub/.data/`, the routine and the last notes, kept between restarts) and an event stream the TV and the family page long-poll. Speech out uses [Piper](https://github.com/rhasspy/piper) with the public-domain LJSpeech voice; speech in uses [faster-whisper](https://github.com/SYSTRAN/faster-whisper). Both run on the hub's own computer.
+- **Care hub** (`hub/`): one FastAPI file. It runs the conversation (`companion.py`), the family note, the medicine clock (reminders, the snooze, a missed-dose note after 30 minutes), the routine learner (`household.py`), the household's memory (`hub/.data/`, the routine and the last notes, kept between restarts) and an event stream the TV and the family page long-poll. Speech out uses [Piper](https://github.com/rhasspy/piper) with the public-domain LJSpeech voice; speech in uses [faster-whisper](https://github.com/SYSTRAN/faster-whisper). Both run on the hub's own computer.
 - **Routine learner and memory**: the TV tells the hub when it comes to the front each day, and each day's TV-on and check-in times are written to the household's log. From the last 14 days before today, weekdays and weekends apart, the hub takes the median TV-on time and the usual gap to the check-in. It shows the family today's time against that, marks the check-in card "Your usual time" when the parent is near it, and sends the family a gentle note once a day if the TV stays off 90 minutes past the latest morning it has seen. The demo starts from 14 invented days; real days replace them as they come. The companion also reads the last three family notes, so the next check-in follows up ("How is your knee now?").
 - **tv-care-kit**: the reusable part, a separate MIT project at [github.com/ebenworks-systems/tv-care-kit](https://github.com/ebenworks-systems/tv-care-kit), installed from its v0.1.2 release. Focus you can see from the sofa, a 10-foot type scale with an 18 dp floor, and the interrupt-and-resume state machine behind the medicine reminder.
 
@@ -75,13 +75,13 @@ npm test          # 12 hub tests (pytest); the kit's 21 tests run in its reposit
 npx tsc --noEmit  # type check
 ```
 
-The hub tests run without a model: the routine learner, today's entry in the log, the quiet-TV note, the medicine clock (reminder, snooze, missed dose, a new day's doses), the memory of earlier notes, the emergency phrase table in English and Korean, a full check-in, an emergency reaching the family, a postcard reaching the TV, the Korean voice rule and input checks.
+The hub tests run without a model: the routine learner, today's entry in the log, the quiet-TV note, the medicine clock (reminder, snooze, missed dose, a new day's doses), the memory of earlier notes, a full check-in, a postcard reaching the TV, the Korean voice rule and input checks.
 
 ## Before and after the hackathon
 
 Chingu Care AI existed before the submission window: it was built from March 2026, tested and piloted with users from March 2026, and launched on 20 October 2026 as phone apps for the parent and the family (Android on Google Play) with an AI check-in call, medicine reminders, an SOS button and a note to the family after each call.
 
-Everything in this repository is new in the window: the TV app, the care hub, the routine learner, the family phone page, the interrupt-and-resume reminder and the tv-care-kit. It keeps the product's rules (the AI notice at the start, no diagnosis, the emergency line, a paraphrased note instead of a transcript) and its look, but shares no code with the phone apps or their backend.
+Everything in this repository is new in the window: the TV app, the care hub, the routine learner, the family phone page, the interrupt-and-resume reminder and the tv-care-kit. It keeps the product's rules (the AI notice at the start, no diagnosis, a paraphrased note instead of a transcript) and its look, but shares no code with the phone apps or their backend.
 
 ## Demo data
 
