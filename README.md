@@ -11,7 +11,7 @@ Built for the Build, Ship, Shape: Amazon Developer Hackathon, Fire TV track. MIT
 | Voice, D-pad and visuals in one flow | Film 0:00 to 1:07 (the remote moves focus from 0:02, each key captioned); `src/screens/CheckIn.tsx` |
 | Adapts to the household | "Your usual time" from a routine learned from 14 days of TV-on times, a median, not a model (film 0:12); answers the AI writes for each moment (0:42); the family sees today against the usual morning (1:07); the next check-in follows up on the knee (1:39). Code: `hub/household.py`, `hub/companion.py` |
 | Reminders that pause and resume | Film 1:15 to 1:32; [tv-care-kit](https://github.com/ebenworks-systems/tv-care-kit) `src/interrupt.ts` |
-| Safety | Parents can use an emergency button. Chingu Care AI is not a medical device and does not replace 119 (911 in the United States and Canada). |
+| Safety | Parents can use an emergency button. Chingu Care AI is not a medical device and does not replace emergency services. In an emergency call your local emergency number (119 in Korea, 911 in the US and Canada). |
 | TV design for older viewers | 18 dp type floor, three text sizes (at the two larger ones the screen scrolls with the remote and says there is more below), visible focus, focus that returns after a reminder, Back towards home, English and Korean switched live (film 2:14) |
 | Tests and one-command run | `npm test` (12 hub tests; the kit's 21 tests run in its own repository and its CI), `./run-demo.sh` |
 
@@ -51,7 +51,7 @@ To create the emulator we used: Android Studio's SDK Manager, system image "Andr
 | --- | --- | --- |
 | ![The parent's spoken answer, transcribed, and the companion's reply](docs/screens/check-in-voice.png) | ![Medicine reminder over a paused video postcard](docs/screens/reminder.png) | ![Home screen in Korean](docs/screens/korean.png) |
 
-Parents can use an emergency button. Chingu Care AI is not a medical device and does not replace 119 (911 in the United States and Canada).
+Parents can use an emergency button. Chingu Care AI is not a medical device and does not replace emergency services. In an emergency call your local emergency number (119 in Korea, 911 in the US and Canada).
 
 ## What the family sees
 
